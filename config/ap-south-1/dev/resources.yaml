@@ -1,0 +1,37 @@
+lambdaFunction:
+  - name: lambdafunction1
+    handler: index.handler
+    runtime: PYTHON_3_11
+    codePath: lambda/function1
+    environment:
+      KEY: value
+    memorySize: 128
+    timeout: 10
+    description: testing lambda with cdk
+
+apiGateway:
+  name: testingapigateway
+  description: Custom API Gateway for Lambda GET requests
+  stageName: stage1
+  lambdafunction: lambdafunction1
+
+# s3Buckets:
+#   - name: myapp-dev-bucket
+#     versioned: true
+#     encryption: S3_MANAGED
+#     tags:
+#       project: myapp
+#       env: dev
+
+# rdsInstances:
+#   - identifier: mydbinstance
+#     engine: POSTGRES
+#     instanceType: t3.micro
+#     storageGB: 20
+#     username: admin
+#     password: secret123
+
+# redisClusters:
+#   - name: myredis
+#     nodeType: cache.t2.micro
+#     numNodes: 1
