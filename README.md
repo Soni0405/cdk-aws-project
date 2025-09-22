@@ -28,17 +28,23 @@ It supports **multi-region** and **multi-environment** deployments with configur
   ```bash
   aws configure
 
-## Install Dependencies
+## Install CDK Dependency as global
+npm install -g aws-cdk@latest
+
+## Install All dependency that are listed in package.json
 npm install
 
 ## Create environment-specific config files under:
 config/{{ region }}/{{ env }}/resources.yaml
 
 ## Before deploying to a new region/environment, bootstrap CDK:
-cdk bootstrap -c region={{ region }} -c env={{ environment }}
+npm run bootstrap -c region={{ region }} -c env={{ environment }}
+
+## Before deploying, check the resources using diff command which will be created:
+npm run diff -c region={{ region }} -c env={{ environment }}
 
 ## Deploy all resources defined in the config:
 npm run deploy -c region={{ region }} -c env={{ environment }}
 
 ## To remove all resources created by this stack:
-cdk destroy -c region={{ region }} -c env={{ environment }}
+npm run destroy -c region={{ region }} -c env={{ environment }}

@@ -7,8 +7,10 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "cdk": "cdk",
     "deploy": "cdk deploy",
+    "bootstrap": "cdk bootstrap",
+    "diff": "cdk diff",
+    "destroy": "cdk destroy",
     "synth": "cdk synth"
   },
   "devDependencies": {
