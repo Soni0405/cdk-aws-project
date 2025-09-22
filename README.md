@@ -32,13 +32,13 @@ It supports **multi-region** and **multi-environment** deployments with configur
 npm install
 
 ## Create environment-specific config files under:
-config/<region>/<env>/resources.yaml
+config/{{ region }}/{{ env }}/resources.yaml
 
 ## Before deploying to a new region/environment, bootstrap CDK:
-cdk bootstrap -c region=<region> -c env=<environment>
+cdk bootstrap -c region={{ region }} -c env={{ environment }}
 
 ## Deploy all resources defined in the config:
-npm run deploy -- -c region=<region> -c env=<environment>
+npm run deploy -c region={{ region }} -c env={{ environment }}
 
 ## To remove all resources created by this stack:
-cdk destroy -c region=<region> -c env=<environment>
+cdk destroy -c region={{ region }} -c env={{ environment }}
